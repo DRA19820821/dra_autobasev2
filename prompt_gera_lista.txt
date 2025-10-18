@@ -1,0 +1,8 @@
+gere uma lista, apenas com os tópicos, no formato abaixo:
+ - Topico 01 
+ - Topico 02 
+- ... 
+
+SIGA EXTAMENTE O FORMATO ACIMA, VOU COPIAR SUA RESPOSTA E COLAR EM UM ARQIVO DE TEXTO.
+
+Segue 

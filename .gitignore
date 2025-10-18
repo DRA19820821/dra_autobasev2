@@ -1,0 +1,32 @@
+# Dependências
+node_modules/
+package-lock.json
+yarn.lock
+
+# Configurações sensíveis
+.env
+config/config.yaml
+
+# Estado do processamento
+state.json
+
+# Arquivos gerados
+output/
+logs/
+
+# Editores e IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Temporários
+*.log
+*.tmp
+temp/
+
+# Backups
+*.backup
+*.bak

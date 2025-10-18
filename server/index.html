@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Automation - Sistema de Geração Automatizada</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="titulo">📚 Guia Automation</h1>
+            <div class="controles">
+                <button id="btnIniciar" class="btn btn-primary">▶ Iniciar</button>
+                <button id="btnPausar" class="btn btn-secondary" disabled>⏸ Pausar</button>
+                <button id="btnReset" class="btn btn-danger">↻ Reset</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Painel de Estatísticas -->
+        <section class="stats-panel">
+            <div class="stat-card">
+                <div class="stat-label">Total</div>
+                <div class="stat-value" id="statTotal">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Concluídos</div>
+                <div class="stat-value stat-success" id="statConcluidos">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Processando</div>
+                <div class="stat-value stat-warning" id="statProcessando">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Aguardando</div>
+                <div class="stat-value" id="statAguardando">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Erros</div>
+                <div class="stat-value stat-error" id="statErros">0</div>
+            </div>
+        </section>
+
+        <!-- Info adicional -->
+        <section class="info-panel">
+            <div class="info-item">
+                <span class="info-icon">⏱</span>
+                <span id="infoTempo">Tempo: 00:00:00</span>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">📊</span>
+                <span id="infoTokens">Tokens: 0</span>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">💰</span>
+                <span id="infoCusto">Custo: $0.00</span>
+            </div>
+        </section>
+
+        <!-- Filtros -->
+        <section class="filtros">
+            <button class="filtro-btn active" data-filtro="todos">Todos</button>
+            <button class="filtro-btn" data-filtro="aguardando">Aguardando</button>
+            <button class="filtro-btn" data-filtro="processando">Processando</button>
+            <button class="filtro-btn" data-filtro="concluido">Concluídos</button>
+            <button class="filtro-btn" data-filtro="erro_fatal">Erros</button>
+        </section>
+
+        <!-- Grid de Tópicos -->
+        <section class="topicos-grid" id="topicosGrid">
+            <!-- Cards serão inseridos dinamicamente -->
+        </section>
+
+        <!-- Console de Logs -->
+        <section class="logs-section">
+            <div class="logs-header">
+                <h3>Console de Logs</h3>
+                <button id="btnLimparLogs" class="btn btn-small">Limpar</button>
+            </div>
+            <div class="logs-console" id="logsConsole">
+                <!-- Logs serão inseridos dinamicamente -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal de Detalhes -->
+    <div id="modalDetalhes" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitulo">Detalhes do Tópico</h2>
+                <button class="modal-close" id="btnFecharModal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Conteúdo será inserido dinamicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>
